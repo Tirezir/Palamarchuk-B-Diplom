@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(./node_modules/.bin/*)",
+      "Bash(.venv/bin/pip install *)",
+      "Bash(.venv/bin/pip uninstall *)",
+      "Bash(.venv/bin/python *)",
+      "Bash(.venv/bin/ruff *)",
+      "Bash(.venv/bin/pytest *)",
+      "Bash(rm *)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)",
+      "Bash(chmod *)",
+      "Bash(touch *)",
+      "Bash(xargs ls -la)",
+      "Bash(docker --version)",
+      "Bash(docker compose *)",
+      "Bash(DATABASE_URL=\"postgresql+asyncpg://shooting_user:changeme@localhost:5432/shooting\" .venv/bin/alembic revision --autogenerate -m \"initial\")",
+      "Bash(VITE_API_URL=http://localhost:8000/api npm run dev)",
+      "Bash(curl -s -X POST http://localhost:8000/api/auth/login -H \"Content-Type: application/json\" -d '{\"username\":\"admin\",\"password\":\"admin123\"}')",
+      "Bash(python3 -c ' *)",
+      "Bash(docker exec back-db-1 *)",
+      "Bash(docker volume *)",
+      "Bash(python3 -m json.tool)",
+      "Bash(DATABASE_URL=postgresql+asyncpg://shooting_user:changeme@172.23.0.2:5432/shooting SECRET_KEY=test-secret-key-minimum-32-chars-abcdef .venv/bin/uvicorn app.main:app --port 8000)",
+      "Bash(echo \"Server started, PID=$!\")",
+      "Bash(pkill -f \"uvicorn app.main:app\")",
+      "Bash(npm run *)",
+      "Bash(echo \"Frontend PID=$!\")",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(curl -s -X POST http://localhost:8000/api/auth/login -H 'Content-Type: application/json' -d '{\"username\":\"admin\",\"password\":\"admin123\"}')",
+      "Bash(node -e \"require\\('puppeteer'\\)\")",
+      "Read(//tmp/**)",
+      "Bash(node -e ' *)",
+      "Bash(docker stop *)"
+    ]
+  }
+}
