@@ -26,7 +26,7 @@ export default function LoginPage() {
       <div className="bg-white rounded-lg shadow-md p-8 w-full max-w-sm">
         <div className="text-center mb-6">
           <div className="text-4xl mb-3">&#128305;</div>
-          <h1 className="text-lg font-semibold text-mundyr">Результати стрільби</h1>
+          <h1 className="text-lg font-semibold text-mundyr">результати стрільб</h1>
           <p className="text-xs text-stal mt-1">Збройні Сили України</p>
         </div>
 

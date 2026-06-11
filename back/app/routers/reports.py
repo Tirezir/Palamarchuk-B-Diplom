@@ -2,7 +2,7 @@ from datetime import date
 from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -25,7 +25,10 @@ _EXCEL_MEDIA = "application/vnd.openxmlformats-officedocument.spreadsheetml.shee
 
 
 def _cd(filename: str) -> str:
-    encoded = quote(filename, safe="")
+    """Generate Content-Disposition header with UTF-8 encoded filename (RFC 5987)."""
+    # Use only RFC 5987 encoding which properly supports UTF-8
+    # filename* parameter with UTF-8 encoding for modern browsers
+    encoded = quote(filename, safe='')
     return f"attachment; filename*=UTF-8''{encoded}"
 
 
@@ -49,7 +52,11 @@ async def export_session(
 
     buf = create_session_workbook(session, session.results)
     filename = f"session_{session.session_date}_{session.exercise.code}.xlsx"
-    return StreamingResponse(buf, media_type=_EXCEL_MEDIA, headers={"Content-Disposition": _cd(filename)})
+    return Response(
+        content=buf.getvalue(),
+        media_type=_EXCEL_MEDIA,
+        headers={"Content-Disposition": _cd(filename)},
+    )
 
 
 @router.get("/soldier/{soldier_id}/excel")
@@ -64,7 +71,11 @@ async def export_soldier(
     stats = await get_soldier_stats(db, soldier_id)
     buf = create_soldier_workbook(soldier, stats["results"])
     name = f"{soldier.last_name}_{soldier.first_name}.xlsx"
-    return StreamingResponse(buf, media_type=_EXCEL_MEDIA, headers={"Content-Disposition": _cd(name)})
+    return Response(
+        content=buf.getvalue(),
+        media_type=_EXCEL_MEDIA,
+        headers={"Content-Disposition": _cd(name)},
+    )
 
 
 @router.get("/unit/excel")
@@ -113,4 +124,8 @@ async def export_unit(
 
     buf = create_unit_workbook(unit, date_from, date_to, rows)
     filename = f"unit_{unit}_{date_from}_{date_to}.xlsx"
-    return StreamingResponse(buf, media_type=_EXCEL_MEDIA, headers={"Content-Disposition": _cd(filename)})
+    return Response(
+        content=buf.getvalue(),
+        media_type=_EXCEL_MEDIA,
+        headers={"Content-Disposition": _cd(filename)},
+    )

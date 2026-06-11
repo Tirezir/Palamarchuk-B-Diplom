@@ -27,7 +27,7 @@ export default function Layout() {
             <span className="text-xl">&#128305;</span>
             <div className="leading-tight">
               <div className="text-xs font-semibold uppercase tracking-wide text-white/70">ЗСУ</div>
-              <div className="text-sm font-semibold">Результати стрільби</div>
+              <div className="text-sm font-semibold">результати стрільб</div>
             </div>
           </div>
         </div>

@@ -115,7 +115,7 @@ export default function ExercisesPage() {
   return (
     <div className="p-6">
       <div className="flex items-center justify-between mb-5">
-        <h1 className="text-xl font-semibold text-mundyr">Вправи зі стрільби</h1>
+        <h1 className="text-xl font-semibold text-mundyr">вправи зі стрільб</h1>
         {isAdmin && (
           <button onClick={openCreate}
             className="bg-zoloto hover:bg-zoloto/90 text-white text-sm font-medium px-4 py-2 rounded transition-colors">
